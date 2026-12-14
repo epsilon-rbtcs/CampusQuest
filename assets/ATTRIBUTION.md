@@ -11,9 +11,13 @@ All third-party visual, map, font, and audio assets used in **CampusQuest: Jhalw
 
 ## Registered Assets
 
-| Asset                   | Category | Author / Source            | License  | Target Path                        |
-| :---------------------- | :------- | :------------------------- | :------- | :--------------------------------- |
-| OpenStreetMap Map Tiles | Map      | OpenStreetMap Contributors | ODbL 1.0 | Runtime tile layer (`apps/web`)    |
-| Kulhad Chai             | Sprite   | Pravin G (@PRAVIN-952006)  | MIT      | `assets/sprites/kulhad-chai.png`   |
-| Jhalwa Samosa           | Sprite   | Pravin G (@PRAVIN-952006)  | MIT      | `assets/sprites/jhalwa-samosa.png` |
-| Quest Compass           | Sprite   | Pravin G (@PRAVIN-952006)  | MIT      | `assets/sprites/quest-compass.png` |
+| Asset                   | Category              | Author / Source                                                                              | License     | Target Path                                     |
+| :---------------------- | :-------------------- | :------------------------------------------------------------------------------------------- | :---------- | :---------------------------------------------- |
+| OpenStreetMap Map Tiles | Map                   | OpenStreetMap Contributors                                                                   | ODbL 1.0    | Runtime tile layer (`apps/web`)                 |
+| Kulhad Chai             | Sprite                | Pravin G (@PRAVIN-952006)                                                                    | MIT         | `assets/sprites/kulhad-chai.png`                |
+| Jhalwa Samosa           | Sprite                | Pravin G (@PRAVIN-952006)                                                                    | MIT         | `assets/sprites/jhalwa-samosa.png`              |
+| Quest Compass           | Sprite                | Pravin G (@PRAVIN-952006)                                                                    | MIT         | `assets/sprites/quest-compass.png`              |
+| Press Start 2P          | Font                  | [Press Start 2P Project Authors](https://github.com/google/fonts/tree/main/ofl/pressstart2p) | SIL OFL 1.1 | `apps/web/index.html` via Fontsource            |
+| JetBrains Mono          | Font                  | [JetBrains Mono Project Authors](https://github.com/JetBrains/JetBrainsMono)                 | SIL OFL 1.1 | `apps/web/index.html` via Fontsource            |
+| Campus panorama         | Original illustration | @epsilon-rbtcs                                                                               | MIT         | `apps/web/src/features/explore/CampusScene.tsx` |
+| NES.css pixel icons     | Icons                 | [NES.css contributors](https://github.com/nostalgic-css/NES.css)                             | MIT         | `apps/web/src/features/explore/ExplorePage.tsx` |

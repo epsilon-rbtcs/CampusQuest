@@ -1,3 +1,6 @@
+import compass from '../../../../assets/sprites/quest-compass.png';
+import RetroButton from './RetroButton';
+
 export type TabId = 'explore' | 'map' | 'eats' | 'profile' | 'admin';
 export type UserRole = 'student' | 'moderator';
 
@@ -18,6 +21,8 @@ const NAV_ITEMS: NavItem[] = [
 
 interface NavbarProps {
   appName: string;
+  night: boolean;
+  onToggleTheme: () => void;
   activeTab: TabId;
   role: UserRole;
   onNavigate: (path: `/${TabId}`) => void;
@@ -104,6 +109,8 @@ function TabIcon({ id }: { id: TabId }) {
 
 export default function Navbar({
   appName,
+  night,
+  onToggleTheme,
   activeTab,
   role,
   onNavigate,
@@ -112,112 +119,84 @@ export default function Navbar({
   const visibleItems = NAV_ITEMS.filter((item) => !item.moderatorOnly || role === 'moderator');
 
   return (
-    <>
-      <header className="sticky top-0 z-30 border-b border-slate-200 bg-white/95 backdrop-blur">
-        <div className="mx-auto flex max-w-5xl items-center justify-between gap-2 px-3 py-3 sm:px-6">
-          <a
-            href="/explore"
-            onClick={(e) => {
-              e.preventDefault();
-              onNavigate('/explore');
-            }}
-            className="flex min-w-0 items-center gap-2 text-slate-900"
-          >
-            <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-indigo-600 text-sm font-bold text-white">
-              CQ
+    <header className="sticky top-0 z-30 border-b-4 border-pixel bg-card">
+      <div className="mx-auto flex max-w-6xl items-center justify-between gap-2 px-3 py-4 sm:px-8">
+        <a
+          href="/explore"
+          className="flex items-center gap-2"
+          onClick={(event) => {
+            event.preventDefault();
+            onNavigate('/explore');
+          }}
+        >
+          <img src={compass} alt="" className="pixel-art size-8 sm:size-12" />
+          <h1 className="font-pixel text-[10px] sm:text-base">
+            <span className="sr-only">{appName}</span>
+            <span aria-hidden="true">
+              CampusQuest
+              <span className="mt-2 block text-[8px] text-muted sm:text-[10px]">
+                Jhalwa Edition
+              </span>
             </span>
-            <h1 className="truncate text-base font-semibold tracking-tight sm:text-lg">
-              {appName}
-            </h1>
-          </a>
-
-          <nav aria-label="Primary navigation" className="hidden items-center gap-1 md:flex">
-            {visibleItems.map((item) => {
-              const isActive = activeTab === item.id;
-              return (
-                <a
-                  key={item.id}
-                  href={item.path}
-                  aria-current={isActive ? 'page' : undefined}
-                  onClick={(e) => {
-                    e.preventDefault();
-                    onNavigate(item.path);
-                  }}
-                  className={`inline-flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-medium transition-colors ${
-                    isActive
-                      ? 'bg-indigo-50 text-indigo-700'
-                      : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900'
-                  }`}
-                >
-                  <TabIcon id={item.id} />
-                  <span>{item.label}</span>
-                </a>
-              );
-            })}
-          </nav>
-
+          </h1>
+        </a>
+        <nav
+          aria-label="Primary navigation"
+          className="fixed inset-x-0 bottom-0 flex justify-evenly border-t-4 border-pixel bg-card pb-[env(safe-area-inset-bottom)] lg:static lg:gap-1 lg:border-0 lg:pb-0"
+        >
+          {visibleItems.map((item) => (
+            <a
+              key={item.id}
+              href={item.path}
+              aria-current={activeTab === item.id ? 'page' : undefined}
+              onClick={(event) => {
+                event.preventDefault();
+                onNavigate(item.path);
+              }}
+              className="flex flex-1 flex-col items-center justify-center gap-1 py-3 text-xs font-bold text-muted hover:text-ink aria-[current=page]:bg-highlight aria-[current=page]:text-[#182537] lg:flex-none lg:flex-row lg:gap-2 lg:px-2 lg:whitespace-nowrap lg:text-sm xl:px-3"
+            >
+              <TabIcon id={item.id} />
+              {item.label}
+            </a>
+          ))}
+        </nav>
+        <div className="flex items-center gap-2 sm:gap-4">
           <div
-            className="flex shrink-0 items-center rounded-lg border border-slate-200 bg-slate-50 p-0.5 text-xs"
+            className="flex border-2 border-pixel text-xs font-bold"
             role="group"
             aria-label="Active role preview"
           >
-            <button
-              type="button"
-              onClick={() => onRoleChange('student')}
-              className={`rounded-md px-2 py-1 font-medium transition-colors ${
-                role === 'student'
-                  ? 'bg-white text-slate-900 shadow-xs'
-                  : 'text-slate-500 hover:text-slate-800'
-              }`}
-            >
-              Student
-            </button>
-            <button
-              type="button"
-              onClick={() => onRoleChange('moderator')}
-              className={`rounded-md px-2 py-1 font-medium transition-colors ${
-                role === 'moderator'
-                  ? 'bg-indigo-600 text-white shadow-xs'
-                  : 'text-slate-500 hover:text-slate-800'
-              }`}
-            >
-              Mod
-            </button>
-          </div>
-        </div>
-      </header>
-
-      <nav
-        aria-label="Mobile navigation"
-        className="fixed inset-x-0 bottom-0 z-30 border-t border-slate-200 bg-white/95 backdrop-blur md:hidden"
-      >
-        <div
-          className={`mx-auto grid max-w-md ${
-            visibleItems.length === 5 ? 'grid-cols-5' : 'grid-cols-4'
-          }`}
-        >
-          {visibleItems.map((item) => {
-            const isActive = activeTab === item.id;
-            return (
-              <a
-                key={item.id}
-                href={item.path}
-                aria-current={isActive ? 'page' : undefined}
-                onClick={(e) => {
-                  e.preventDefault();
-                  onNavigate(item.path);
-                }}
-                className={`flex min-w-0 flex-col items-center justify-center gap-0.5 px-1 py-2 text-[11px] font-medium transition-colors ${
-                  isActive ? 'text-indigo-600' : 'text-slate-500 hover:text-slate-900'
-                }`}
+            {(['student', 'moderator'] as const).map((value) => (
+              <button
+                key={value}
+                type="button"
+                aria-pressed={role === value}
+                onClick={() => onRoleChange(value)}
+                className="cursor-pointer px-1.5 py-2.5 hover:underline aria-pressed:bg-ink aria-pressed:text-card sm:px-3"
               >
-                <TabIcon id={item.id} />
-                <span className="truncate">{item.label}</span>
-              </a>
-            );
-          })}
+                {value === 'student' ? 'Student' : 'Mod'}
+              </button>
+            ))}
+          </div>
+          <RetroButton
+            variant="neutral"
+            aria-label="Night mode"
+            aria-pressed={night}
+            onClick={onToggleTheme}
+            className="grid size-8 place-items-center p-0"
+          >
+            <svg aria-hidden="true" viewBox="0 0 16 16" className="size-5" fill="currentColor">
+              <path
+                d={
+                  night
+                    ? 'M7 0h2v3H7zM7 13h2v3H7zM0 7h3v2H0zM13 7h3v2h-3zM5 5h6v6H5zM2 2h2v2H2zM12 2h2v2h-2zM2 12h2v2H2zM12 12h2v2h-2z'
+                    : 'M6 1h4v2H8v5h2v2h5v2h-2v2h-3v1H5v-2H3v-2H1V6h2V3h3z'
+                }
+              />
+            </svg>
+          </RetroButton>
         </div>
-      </nav>
-    </>
+      </div>
+    </header>
   );
 }

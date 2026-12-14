@@ -42,6 +42,26 @@ function getBrowserPath(fallback?: string): string {
 }
 
 export default function App({ initialPath, initialRole = 'student' }: AppProps) {
+  const [night, setNight] = useState(() => {
+    if (typeof window === 'undefined') return false;
+    try {
+      const saved = window.localStorage.getItem('campusquest-theme');
+      if (saved) return saved === 'night';
+    } catch {
+      // Storage can be unavailable in private browsing.
+    }
+    return window.matchMedia?.('(prefers-color-scheme: dark)').matches ?? false;
+  });
+
+  const toggleTheme = () => {
+    setNight(!night);
+    try {
+      window.localStorage.setItem('campusquest-theme', night ? 'day' : 'night');
+    } catch {
+      // Keep the toggle usable for this session.
+    }
+  };
+
   const [role, setRole] = useState<UserRole>(initialRole);
   const [pathname, setPathname] = useState<string>(() => getBrowserPath(initialPath));
 
@@ -84,7 +104,7 @@ export default function App({ initialPath, initialRole = 'student' }: AppProps) 
   const renderPage = () => {
     switch (activeTab) {
       case 'explore':
-        return <ExplorePage />;
+        return <ExplorePage onOpenMap={() => navigate('/map')} />;
       case 'map':
         return <MapPage />;
       case 'eats':
@@ -97,16 +117,20 @@ export default function App({ initialPath, initialRole = 'student' }: AppProps) 
   };
 
   return (
-    <div className="min-h-screen bg-slate-50 text-slate-900">
+    <div data-theme={night ? 'night' : 'day'} className="quest-shell min-h-dvh bg-surface text-ink">
       <Navbar
         appName={APP_NAME}
+        night={night}
+        onToggleTheme={toggleTheme}
         activeTab={activeTab}
         role={role}
         onNavigate={navigate}
         onRoleChange={handleRoleChange}
       />
 
-      <main className="mx-auto max-w-5xl px-4 pt-5 pb-24 sm:px-6 md:pb-10">{renderPage()}</main>
+      <main className="mx-auto max-w-6xl px-5 pt-6 pb-28 sm:px-8 sm:pt-10 lg:pb-12">
+        {renderPage()}
+      </main>
     </div>
   );
 }

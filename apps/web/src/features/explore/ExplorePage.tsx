@@ -1,28 +1,52 @@
-export default function ExplorePage() {
-  return (
-    <section className="space-y-4">
-      <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs">
-        <span className="inline-flex rounded-full bg-indigo-50 px-2.5 py-0.5 text-xs font-medium text-indigo-700">
-          /explore
-        </span>
-        <h2 className="mt-2 text-2xl font-bold tracking-tight text-slate-900">
-          Explore Jhalwa &amp; IIITA
-        </h2>
-        <p className="mt-1 text-sm text-slate-600">
-          Discover campus quests, hidden study corners, and verified local guides.
-        </p>
-      </div>
+import RetroButton from '../../components/RetroButton';
+import RetroCard from '../../components/RetroCard';
+import CampusScene from './CampusScene';
 
-      <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
-        {[
-          { title: 'Campus Landmarks', desc: 'CC3, Library, SAC, and academic blocks.' },
-          { title: 'Active Quests', desc: 'Weekly scavenger challenges for freshers & seniors.' },
-          { title: 'Student Tips', desc: 'Shortcut routes, Wi-Fi zones, and hostel essentials.' },
-        ].map((card) => (
-          <article key={card.title} className="rounded-xl border border-slate-200 bg-white p-4">
-            <h3 className="text-sm font-semibold text-slate-900">{card.title}</h3>
-            <p className="mt-1 text-xs text-slate-600">{card.desc}</p>
-          </article>
+const guides = [
+  {
+    title: 'Campus Landmarks',
+    desc: 'Find CC3, the library, SAC and academic blocks.',
+    icon: 'star',
+    variant: 'primary',
+  },
+  {
+    title: 'Active Quests',
+    desc: 'Take on weekly scavenger hunts with other students.',
+    icon: 'trophy',
+    variant: 'success',
+  },
+  {
+    title: 'Student Tips',
+    desc: 'Learn the shortcuts, Wi-Fi spots and hostel essentials.',
+    icon: 'heart',
+    variant: 'error',
+  },
+] as const;
+
+export default function ExplorePage({ onOpenMap }: { onOpenMap: () => void }) {
+  return (
+    <section className="space-y-8">
+      <RetroCard className="campus-scene relative isolate overflow-hidden p-0">
+        <div className="p-6 sm:p-10 md:w-1/2 lg:py-14">
+          <h2 className="max-w-[14em] text-balance">Explore Jhalwa &amp; IIITA</h2>
+          <p className="mb-5 max-w-sm">
+            Discover campus quests, hidden study corners and local student guides.
+          </p>
+          <RetroButton onClick={onOpenMap}>
+            Open map <span aria-hidden="true">▶</span>
+          </RetroButton>
+        </div>
+        <CampusScene />
+      </RetroCard>
+      <div className="grid gap-6 md:grid-cols-3">
+        {guides.map(({ title, desc, icon, variant }) => (
+          <RetroCard key={title} variant={variant}>
+            <div className="mb-5 flex h-12">
+              <i aria-hidden="true" className={`nes-icon is-medium ${icon}`} />
+            </div>
+            <h3>{title}</h3>
+            <p>{desc}</p>
+          </RetroCard>
         ))}
       </div>
     </section>
