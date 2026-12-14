@@ -1,3 +1,7 @@
+@layer nes, theme, base, components, utilities;
+@import 'nes.css/css/nes.min.css' layer(nes);
+@import 'tailwindcss/utilities.css' layer(utilities);
+
 @theme inline {
   --font-pixel: 'Press Start 2P', monospace;
   --font-mono: 'JetBrains Mono', monospace;
@@ -12,7 +16,7 @@
   --color-highlight: #ffce55;
 }
 
-@layer base {
+@layer components {
   :root {
     --surface: #f5f2e4;
     --card: #fffdf3;
