@@ -11,15 +11,12 @@ All third-party visual, map, font, and audio assets used in **CampusQuest: Jhalw
 
 ## Registered Assets
 
-| Asset                   | Category              | Author / Source                                                                              | License     | Target Path                                     |
-| :---------------------- | :-------------------- | :------------------------------------------------------------------------------------------- | :---------- | :---------------------------------------------- |
-| OpenStreetMap Map Tiles | Map                   | OpenStreetMap Contributors                                                                   | ODbL 1.0    | Runtime tile layer (`apps/web`)                 |
-| Kulhad Chai             | Sprite                | Pravin G (@PRAVIN-952006)                                                                    | MIT         | `assets/sprites/kulhad-chai.png`                |
-| Jhalwa Samosa           | Sprite                | Pravin G (@PRAVIN-952006)                                                                    | MIT         | `assets/sprites/jhalwa-samosa.png`              |
-| Quest Compass           | Sprite                | Pravin G (@PRAVIN-952006)                                                                    | MIT         | `assets/sprites/quest-compass.png`              |
-| Library Book Sprite     | Sprite                | Sanjai Gopal (@Sanjai-Gopal) — Original 16x16 pixel art                                      | MIT         | `assets/sprites/library-book.png`               |
-| Explorer Compass Sprite | Sprite                | Sanjai Gopal (@Sanjai-Gopal) — Original 16x16 pixel art                                      | MIT         | `assets/sprites/explorer-compass.png`           |
-| Press Start 2P          | Font                  | [Press Start 2P Project Authors](https://github.com/google/fonts/tree/main/ofl/pressstart2p) | SIL OFL 1.1 | `apps/web/index.html` via Fontsource            |
-| JetBrains Mono          | Font                  | [JetBrains Mono Project Authors](https://github.com/JetBrains/JetBrainsMono)                 | SIL OFL 1.1 | `apps/web/index.html` via Fontsource            |
-| Campus panorama         | Original illustration | @epsilon-rbtcs                                                                               | MIT         | `apps/web/src/features/explore/ExplorePage.tsx` |
-| NES.css pixel icons     | Icons                 | [NES.css contributors](https://github.com/nostalgic-css/NES.css)                             | MIT         | `apps/web/src/features/explore/ExplorePage.tsx` |
+| Asset                   | Category | Author / Source            | License  | Target Path                        |
+| :---------------------- | :------- | :------------------------- | :------- | :--------------------------------- |
+| OpenStreetMap Map Tiles | Map      | OpenStreetMap Contributors | ODbL 1.0 | Runtime tile layer (`apps/web`)    |
+| Kulhad Chai             | Sprite   | Pravin G (@PRAVIN-952006)  | MIT      | `assets/sprites/kulhad-chai.png`   |
+| Jhalwa Samosa           | Sprite   | Pravin G (@PRAVIN-952006)  | MIT      | `assets/sprites/jhalwa-samosa.png` |
+| Quest Compass           | Sprite   | Pravin G (@PRAVIN-952006)  | MIT      | `assets/sprites/quest-compass.png` |
+| Library Book Sprite     | Sprite   | Sanjai Gopal (@Sanjai-Gopal) — Original 16x16 pixel art | MIT      | `assets/sprites/library-book.png` |
+| Explorer Compass Sprite | Sprite   | Sanjai Gopal (@Sanjai-Gopal) — Original 16x16 pixel art | MIT      | `assets/sprites/explorer-compass.png` |
+| Campus Tree | Sprite | [Kenney, 1-Bit Pack 1.1](https://github.com/zuujis-cc0/opengameart-kenney-2d-art/tree/bd6afa5afcddfdf5b9ab147dec172a6dbe2ea265/1-bit-pack/1bitpack_kenney_1.1), extracted from the 16px tile sheet by @bamanjaynil | CC0-1.0 | `assets/sprites/campus-tree.png` |
