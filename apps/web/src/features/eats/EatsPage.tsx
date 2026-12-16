@@ -1,30 +1,35 @@
-import samosa from '../../../../../assets/sprites/jhalwa-samosa.png';
-import maggi from '../../../../../assets/sprites/maggi-bowl.png';
-import canteen from '../../../../../assets/sprites/night-canteen.png';
-import CampusBanner from '../../components/CampusBanner';
-import RetroCard from '../../components/RetroCard';
+import { useState } from 'react';
+import PixelIcon from '../../components/PixelIcon';
+import { mockPlaces, type Place } from '../../lib/mockPlaces';
+import PlaceCard from './PlaceCard';
+import PlaceDetailSheet from './PlaceDetailSheet';
 
 export default function EatsPage() {
+  const [selected, setSelected] = useState<Place | null>(null);
+
   return (
-    <section>
-      <CampusBanner icon={maggi} title="Campus & Jhalwa Eats">
-        Grab a quick samosa between lectures or meet friends for chai after class.
-      </CampusBanner>
-      <div className="grid gap-5 sm:grid-cols-2">
-        <RetroCard as="article">
-          <div className="mb-4 flex items-center justify-between gap-2">
-            <img className="sprite w-14" src={canteen} alt="" />
-            <span className="badge text-open-green">Open late</span>
-          </div>
-          <h3>Night Canteen</h3>
-          <p className="mt-2 text-muted">On campus, for those late-night Maggi runs.</p>
-        </RetroCard>
-        <RetroCard as="article">
-          <img className="sprite mb-4 w-14" src={samosa} alt="" />
-          <h3>Jhalwa Food Lane</h3>
-          <p className="mt-2 text-muted">Budget snacks about five minutes away on foot.</p>
-        </RetroCard>
+    <section aria-labelledby="eats-title">
+      <div className="retro-card relative isolate mb-6 overflow-hidden bg-sky sm:p-8">
+        <div className="sprite absolute inset-y-0 right-0 -z-10 w-[45%] max-w-[22rem] bg-[image:var(--scene)] bg-size-[auto_100%] bg-right-bottom bg-no-repeat mask-l-from-40% mask-l-to-100%" />
+        <div className="flex items-center gap-2 font-pixel text-[10px] uppercase">
+          <PixelIcon name="pin" /> IIIT Allahabad
+        </div>
+        <h2
+          id="eats-title"
+          className="mt-3 max-w-[11em] text-sm min-[380px]:text-base md:max-w-none lg:text-xl"
+        >
+          Campus &amp; Jhalwa Eats
+        </h2>
       </div>
+      <h3 className="section-title mt-0">All places ({mockPlaces.length})</h3>
+      <ul className="grid gap-4 md:grid-cols-2 md:gap-5">
+        {mockPlaces.map((place) => (
+          <li key={place.slug}>
+            <PlaceCard place={place} onSelect={() => setSelected(place)} />
+          </li>
+        ))}
+      </ul>
+      {selected && <PlaceDetailSheet place={selected} onClose={() => setSelected(null)} />}
     </section>
   );
 }
